@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17152d"><meta name="description" content="Offline JEE test analysis tracker">
+<link rel="manifest" href="manifest.json"><title>JEE Test Analysis Pro</title>
+<style>
+:root{--bg:#0d0c18;--panel:#171629;--panel2:#211f38;--line:#302d4b;--text:#f5f3ff;--muted:#aaa6c4;--accent:#9b8cff;--green:#5dd6a0;--red:#ff7b87;--yellow:#f5c96b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1050px;margin:auto;padding:16px 14px 90px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{font-weight:850;letter-spacing:.08em;font-size:18px}.sub{color:var(--muted);font-size:12px}.pill{background:#292541;color:#c9c1ff;border:1px solid #474064;border-radius:30px;padding:6px 10px;font-size:11px;font-weight:700}.nav{display:flex;gap:7px;overflow:auto;padding:4px 0 14px;scrollbar-width:none}.nav button{white-space:nowrap;background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:9px 12px;border-radius:12px}.nav button.active{background:#39315e;color:white;border-color:#7668bd}.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}.metric{font-size:27px;font-weight:800;margin:5px 0}.label{color:var(--muted);font-size:12px}.section{font-size:17px;font-weight:750;margin:20px 0 10px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.btn{border:0;border-radius:12px;background:var(--accent);color:#17152d;padding:11px 15px;font-weight:750}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.danger{background:#512a39;color:#ffdce0}.btn.small{padding:7px 10px;font-size:12px}.field{display:flex;flex-direction:column;gap:6px;margin:9px 0;flex:1;min-width:130px}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;background:#100f1d;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}textarea{min-height:75px;resize:vertical}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.full{grid-column:1/-1}.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1}.hidden{display:none!important}.muted{color:var(--muted)}.bar{height:8px;background:#302d47;border-radius:9px;overflow:hidden}.bar span{display:block;height:100%;background:var(--accent);border-radius:9px}.list{display:flex;flex-direction:column;gap:8px}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:12px}.tag{font-size:11px;padding:4px 7px;border-radius:7px;background:#292541;color:#cfc8ff}.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--yellow)}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}.empty{text-align:center;color:var(--muted);padding:28px 10px}.chart{height:180px;width:100%;display:block}.notice{border:1px solid #5a4b2b;background:#292314;color:#f7dda0;padding:11px;border-radius:12px;font-size:12px;line-height:1.5}.questionrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#11101e;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;z-index:4}.bottom span{font-size:11px;color:var(--muted)}@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}.metric{font-size:24px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.app{padding-left:12px;padding-right:12px}.top{align-items:flex-start}.questionrow{grid-template-columns:1fr 1fr}.questionrow .field:last-child{grid-column:1/-1}}
+</style></head>
+<body><main class="app">
+<header class="top"><div><div class="brand">JEE <span style="color:var(--accent)">ANALYTICS</span></div><div class="sub">TEST ANALYSIS PRO · YOUR PERFORMANCE COMMAND CENTRE</div></div><span class="pill">OFFLINE READY</span></header>
+<nav class="nav" id="nav">
+<button class="active" data-view="dashboard">Dashboard</button><button data-view="tests">Tests</button><button data-view="add">+ Add test</button><button data-view="analytics">Analytics</button><button data-view="chapters">Chapters</button><button data-view="syllabus">My preparation</button><button data-view="testSyllabus">Test syllabus</button><button data-view="mistakes">Mistake book</button><button data-view="percentile">Percentile calculator</button><button data-view="reports">Reports & backup</button><button data-view="settings">Settings</button>
+</nav>
+<section id="dashboard" class="view active">
+<div class="row between"><div><div class="section" style="margin-top:4px">Your progress</div><div class="sub">A clear picture of every test you take.</div></div><button class="btn" onclick="show('add')">＋ New test</button></div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><div class="label">Tests taken</div><div class="metric" id="mTests">0</div><div class="sub">All recorded tests</div></div>
+<div class="card"><div class="label">Latest score</div><div class="metric" id="mScore">—</div><div class="sub" id="mMax">No test yet</div></div>
+<div class="card"><div class="label">Latest accuracy</div><div class="metric" id="mAccuracy">—</div><div class="sub">Correct / attempted</div></div>
+<div class="card"><div class="label">Average score</div><div class="metric" id="mAverage">—</div><div class="sub">Across recorded tests</div></div>
+</div>
+<div class="section">Score trend</div><div class="card"><canvas id="trend" class="chart"></canvas><div class="sub" id="trendHint">Your scores will appear here after your first test.</div></div>
+<div class="section">Latest subject performance</div><div class="card" id="subjectDash"><div class="empty">Add your first test to see subject analysis.</div></div>
+<div class="section">Recent tests</div><div id="recent" class="list"><div class="empty">No tests recorded yet.</div></div>
+<div class="section">Your next improvement targets</div><div id="recommendations" class="list"><div class="empty">Insights will appear after you record a test.</div></div>
+</section>
+<section id="tests" class="view"><div class="row between"><div><div class="section" style="margin-top:4px">Test history</div><div class="sub">Open a test to review or edit its analysis.</div></div><button class="btn" onclick="show('add')">＋ Add</button></div><div id="testList" class="list" style="margin-top:12px"><div class="empty">No tests yet.</div></div></section>
+<section id="add" class="view">
+<div class="section" style="margin-top:4px" id="formTitle">Record a test</div><div class="sub">Choose quick entry, question-wise entry, or combine both.</div>
+<div class="card" style="margin-top:14px">
+<div class="formgrid">
+<div class="field"><label>Test name *</label><input id="testName" placeholder="e.g. JEE Main Full Mock 01"></div>
+<div class="field"><label>Date *</label><input id="testDate" type="date"></div>
+<div class="field"><label>Test type</label><select id="testType"><option>JEE Main</option><option>JEE Advanced</option><option>Chapter test</option><option>Part test</option><option>Other</option></select></div>
+<div class="field"><label>Maximum marks</label><input id="maxMarks" type="number" min="1" value="300"></div>
+<div class="field"><label>Duration (minutes)</label><input id="duration" type="number" min="1" value="180"></div>
+<div class="field"><label>Marking scheme</label><select id="scheme"><option value="4,-1">+4 / −1 (standard Main)</option><option value="4,0">+4 / 0</option><option value="3,-1">+3 / −1</option><option value="custom">Custom (set in Settings)</option></select></div>
+</div></div>
+<div class="tabs"><button class="btn secondary" id="quickTab" onclick="entryMode('quick')">Quick entry</button><button class="btn secondary" id="detailTab" onclick="entryMode('detail')">Question-wise</button><button class="btn secondary" id="bothTab" onclick="entryMode('both')">Both</button></div>
+<div id="quickPanel" class="card">
+<div class="row between"><b>75-question grid entry</b><span class="tag">25 per subject</span></div>
+<div class="sub" style="margin:6px 0 12px">Select the result for every question. Questions 1–25 are Physics, 26–50 Chemistry, and 51–75 Mathematics. All 75 must be classified before saving in Quick entry mode.</div>
+<div id="quickSubjects"></div>
+<div class="notice" style="margin-top:12px">Quick entry estimates marks using the selected marking scheme. For JEE Advanced or mixed marking, use custom marking or question-wise entry for exact marks.</div>
+</div>
+<div id="detailPanel" class="card hidden" style="margin-top:12px">
+<div class="row between"><b>Question-wise log</b><button class="btn small" onclick="addQuestionRow()">＋ Add question</button></div>
+<div class="sub" style="margin:6px 0 12px">Log each question's subject, chapter, result, time and mistake reason.</div>
+<div id="questionRows"></div>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="row between"><b>Chapters included in this test</b><span class="tag">Test-wise syllabus</span></div>
+<div class="sub" style="margin:6px 0 10px">Select every chapter covered by this test. This is separate from your personal study progress. Question-wise chapter entries are also added automatically.</div>
+<div id="testChapterPicker"><div class="empty">Add chapters in My syllabus first, or add a test-only chapter below.</div></div><div class="formgrid" style="margin-top:8px"><div class="field"><label>Subject for extra test chapter</label><select id="extraTestSubject"><option>Physics</option><option>Chemistry</option><option>Mathematics</option></select></div><div class="field"><label>Chapter not in My syllabus</label><input id="extraTestChapter" placeholder="Enter chapter name"></div></div><button class="btn secondary small" onclick="addCustomTestChapter()">＋ Add only to this test</button>
+</div>
+<div class="card" style="margin-top:12px">
+<div class="section" style="margin:0 0 6px">Test reflection</div>
+<div class="formgrid">
+<div class="field"><label>Overall time management</label><select id="timeRating"><option>Good</option><option>Average</option><option>Poor</option></select></div>
+<div class="field"><label>Difficulty level</label><select id="difficulty"><option>Moderate</option><option>Easy</option><option>Hard</option><option>Mixed</option></select></div>
+<div class="field full"><label>What went well?</label><textarea id="wentWell" placeholder="e.g. Mechanics accuracy improved..."></textarea></div>
+<div class="field full"><label>What will you improve next?</label><textarea id="improve" placeholder="e.g. Revise integration formulas and avoid rushed calculations..."></textarea></div>
+</div>
+<div class="row" style="margin-top:10px"><button class="btn" onclick="saveTest()">Save test analysis</button><button class="btn secondary" onclick="resetForm()">Clear form</button></div>
+<div class="sub" id="saveMsg" style="margin-top:8px"></div>
+</div>
+</section>
+<section id="analytics" class="view">
+<div class="section" style="margin-top:4px">Performance intelligence</div><div class="sub">Compare trends, find weak areas and plan revision using your recorded data.</div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><div class="label">Average accuracy</div><div class="metric" id="aAccuracy">—</div><div class="sub">Across logged questions</div></div>
+<div class="card"><div class="label">Average question time</div><div class="metric" id="aTime">—</div><div class="sub">Only where time was entered</div></div>
+<div class="card"><div class="label">Weakest subject</div><div class="metric" id="aWeak">—</div><div class="sub">By logged accuracy</div></div>
+<div class="card"><div class="label">Revision queue</div><div class="metric" id="aQueue">0</div><div class="sub">Chapters needing attention</div></div>
+</div>
+<div class="section">Subject-wise trend</div><div class="card"><canvas id="subjectTrend" class="chart"></canvas><div class="sub">Accuracy per subject in each test with question-wise logs.</div></div>
+<div class="section">Speed vs accuracy</div><div class="card"><canvas id="speedChart" class="chart"></canvas><div class="sub">Each dot represents a subject in a test. More time is not automatically better; review accuracy alongside speed.</div></div>
+<div class="section">Chapter heatmap</div><div class="card"><div id="heatmap"><div class="empty">Add question-wise chapter logs to build your heatmap.</div></div></div>
+<div class="section">Revision priority queue</div><div class="card"><div id="revisionQueue"><div class="empty">Your revision priorities will appear here once enough chapter data is recorded.</div></div></div>
+<div class="section">Score projection</div><div class="card" id="projection"><div class="empty">Record at least three tests to see a simple trend-based projection.</div></div>
+<div class="notice" style="margin-top:12px">Analytics are estimates based only on data you enter. A score projection is a trend indicator, not a prediction or guarantee of your JEE result. Small samples can be misleading.</div>
+</section>
+<section id="chapters" class="view"><div class="section" style="margin-top:4px">Chapter intelligence</div><div class="sub">Built from your question-wise logs and optional quick-entry chapter splits.</div><div class="card" style="margin-top:12px"><div class="field"><label>Filter subject</label><select id="chapterFilter" onchange="renderChapters()"><option>All</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option></select></div><div id="chapterTable"><div class="empty">Question-wise logs are needed for chapter-level analytics.</div></div></div></section>
+<section id="syllabus" class="view">
+<div class="section" style="margin-top:4px">My preparation syllabus</div><div class="sub">A separate study checklist for every chapter. Tick off lectures, notes, revision, question practice and a chapter test. This is independent of the syllabus recorded for each mock test.</div>
+<div class="grid" style="margin-top:14px"><div class="card"><div class="label">Total chapters</div><div class="metric" id="syTotal">0</div></div><div class="card"><div class="label">Completed</div><div class="metric" id="syDone">0</div></div><div class="card"><div class="label">Overall progress</div><div class="metric" id="syPercent">0%</div></div><div class="card"><div class="label">Needs attention</div><div class="metric" id="syPending">0</div></div></div>
+<div class="card" style="margin-top:12px"><b>Add preparation chapter</b><div class="formgrid"><div class="field"><label>Subject</label><select id="sySubject" onchange="populateSyllabusChapterOptions()"><option>Physics</option><option>Chemistry</option><option>Mathematics</option></select></div><div class="field"><label>Chapter name</label><select id="syChapter" onchange="handleSyllabusChapterChoice()"><option value="">Select a chapter</option></select></div><div class="field full" id="syCustomWrap" hidden><label>Custom chapter name</label><input id="syCustomChapter" placeholder="Enter a chapter not listed above"></div><div class="field full"><label>Notes / next task (optional)</label><input id="syNotes" placeholder="e.g. Finish PYQs and revise formulas"></div></div><button class="btn" onclick="addSyllabusItem()">＋ Add to preparation checklist</button><div class="sub" id="syMsg" style="margin-top:8px"></div></div>
+<div class="row between" style="margin-top:18px"><b>Chapter checklist</b><select id="syFilter" style="max-width:160px" onchange="renderSyllabus()"><option>All</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option></select></div><div id="syList" class="list" style="margin-top:10px"><div class="empty">Add chapters to start tracking your syllabus.</div></div>
+<div class="notice" style="margin-top:12px">Each chapter has five independent tasks: Lectures, Notes, Revision, Question practice and Chapter test. Your preparation checklist does not automatically mark a chapter as covered in a mock test. Chapters added here are available in the test editor under “Chapters included in this test”.</div>
+</section>
+<section id="testSyllabus" class="view">
+<div class="section" style="margin-top:4px">Test-wise syllabus</div><div class="sub">See which chapters appeared in each test you have recorded. This does not change your personal study completion.</div>
+<div class="grid" style="margin-top:14px"><div class="card"><div class="label">Tests mapped</div><div class="metric" id="tsTests">0</div></div><div class="card"><div class="label">Unique chapters tested</div><div class="metric" id="tsChapters">0</div></div><div class="card"><div class="label">Study chapters not yet tested</div><div class="metric" id="tsUntested">0</div></div><div class="card"><div class="label">Tested chapters also studied</div><div class="metric" id="tsOverlap">0</div></div></div>
+<div class="section">Recorded test coverage</div><div id="testSyllabusList" class="list"><div class="empty">Save a test and select its chapters to see its syllabus here.</div></div>
+<div class="section">Studied but not yet tested</div><div id="untestedChapters" class="list"><div class="empty">No chapters to show.</div></div>
+</section>
+<section id="mistakes" class="view"><div class="section" style="margin-top:4px">Mistake book</div><div class="sub">Patterns matter more than one bad score.</div><div id="mistakeSummary" class="grid" style="margin-top:12px"></div><div class="card" style="margin-top:12px"><div id="mistakeList" class="list"><div class="empty">No mistakes logged yet. Use question-wise entry to record them.</div></div></div></section>
+<section id="percentile" class="view">
+<div class="section" style="margin-top:4px">JEE Main Percentile Calculator</div>
+<div class="sub">Estimate percentile from marks using year-wise reference anchors or your own imported shift-wise dataset.</div>
+<div class="notice" style="margin-top:12px">Important: NTA calculates percentile separately for each shift using candidates' raw scores in that shift. Marks-to-percentile varies by shift. The built-in 2024–2026 reference points are published trend estimates, not official NTA conversion tables. For a better estimate, import reliable shift-specific data.</div>
+<div class="card" style="margin-top:12px"><b>Calculate percentile from marks</b><div class="formgrid">
+<div class="field"><label>Your marks (out of 300)</label><input id="pctMarks" type="number" min="0" max="300" step="0.5" value="150"></div>
+<div class="field"><label>Reference dataset</label><select id="pctYear"><option value="combined">Combined 2024–2026 trend</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="custom">Imported data only</option></select></div>
+<div class="field"><label>Shift filter (optional)</label><select id="pctShift"><option value="all">All shifts / year trend</option></select></div>
+</div><div class="row"><button class="btn" onclick="calculatePercentile()">Calculate percentile</button><button class="btn secondary" onclick="calculateTargetMarks()">Marks needed for target percentile</button></div><div id="pctResult" style="margin-top:12px"></div>
+<div class="formgrid" style="margin-top:10px"><div class="field"><label>Target percentile</label><input id="pctTarget" type="number" min="0" max="100" step="0.01" value="99"></div></div>
+</div>
+<div class="card" style="margin-top:12px"><div class="row between"><b>Import your own marks–percentile data</b><span class="tag">CSV</span></div><div class="sub" style="margin:6px 0 10px">Required columns: <b>year,marks,percentile</b>. Optional columns: <b>session,shift,source</b>. Example: 2025,165,98.2,January,22 Jan Shift 2,source name.</div><div class="field"><label>Select CSV file</label><input id="pctCsvFile" type="file" accept=".csv,text/csv"></div><div class="row"><select id="pctImportMode" style="max-width:190px"><option value="append">Add to current data</option><option value="replace">Replace imported rows</option></select><button class="btn" onclick="importPercentileCSV()">Import CSV</button><button class="btn secondary" onclick="downloadPercentileTemplate()">Download CSV template</button><button class="btn secondary" onclick="exportPercentileCSV()">Export data</button></div><div id="pctImportStatus" class="sub" style="margin-top:8px"></div></div>
+<div class="section">Reference marks by percentile</div><div class="card" id="pctReferenceTable"><div class="empty">Reference data loading…</div></div>
+<div class="section">Imported dataset overview</div><div class="card" id="pctDataOverview"><div class="empty">No custom data imported yet.</div></div>
+<div class="sub" style="margin-top:12px">Sources: <a href="https://engineering.careers360.com/articles/jee-main-marks-vs-percentile" target="_blank" rel="noopener" style="color:var(--accent)">Careers360 previous-year marks vs percentile comparison</a> · <a href="https://jeemain.nta.ac.in/images/Jeemain-FAQ.pdf" target="_blank" rel="noopener" style="color:var(--accent)">NTA FAQ on shift-wise percentile calculation</a>.</div>
+</section>
+<section id="reports" class="view"><div class="section" style="margin-top:4px">Reports & backup</div><div class="sub">Your records stay on this device unless you export a backup.</div><div class="grid" style="margin-top:14px">
+<div class="card"><b>Export backup</b><p class="sub">Download all tests as JSON. Keep this file safe.</p><button class="btn" onclick="exportBackup()">Export JSON</button></div>
+<div class="card"><b>Import backup</b><p class="sub">Restore a previously exported JSON backup.</p><input type="file" id="importFile" accept=".json,application/json" onchange="importBackup(event)"></div>
+<div class="card"><b>Download report</b><p class="sub">Create a printable summary of your test history.</p><button class="btn secondary" onclick="printReport()">Print / Save PDF</button></div>
+<div class="card"><b>CSV export</b><p class="sub">Open test summaries in a spreadsheet.</p><button class="btn secondary" onclick="exportCSV()">Export CSV</button></div>
+</div><div class="notice" style="margin-top:14px">Important: browser storage can be cleared by Android or browser settings. Export JSON regularly. The app does not upload your data to a server.</div></section>
+<section id="settings" class="view"><div class="section" style="margin-top:4px">Settings</div><div class="card"><div class="formgrid"><div class="field"><label>Custom positive marks</label><input type="number" id="customPlus" value="4"></div><div class="field"><label>Custom negative marks</label><input type="number" id="customMinus" value="-1"></div><div class="field"><label>Target score</label><input type="number" id="targetScore" value="250"></div><div class="field"><label>Target accuracy (%)</label><input type="number" id="targetAccuracy" value="85"></div></div><button class="btn" onclick="saveSettings()">Save settings</button></div><div class="card" style="margin-top:12px"><b>Data management</b><p class="sub">Delete all locally stored test records. This cannot be undone unless you have a backup.</p><button class="btn danger" onclick="clearAll()">Delete all data</button></div><p class="sub" style="margin-top:15px">JEE Test Analysis Pro · Version 4.3 · Offline-first</p></section>
+<section id="detail" class="view"><div class="row between"><button class="btn secondary small" onclick="show('tests')">← Back</button><button class="btn small" onclick="editCurrent()">Edit test</button></div><div id="detailContent"></div></section>
+</main><footer class="bottom"><span>Made for consistent analysis · Data saved locally on this device</span></footer>
+<script src="app.js"></script></body></html>

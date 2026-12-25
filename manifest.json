@@ -1,0 +1,10 @@
+{
+  "name": "JEE Test Analysis Pro 4.4",
+  "short_name": "JEE Analytics",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d0c18",
+  "theme_color": "#17152d",
+  "description": "JEE test analytics, syllabus tracker, chapter heatmap and revision planner",
+  "icons": []
+}
